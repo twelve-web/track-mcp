@@ -5,7 +5,7 @@
   "main": "dist/server.js",
   "type": "module",
   "bin": {
-    "track-mcp": "dist/server.js"
+    "mcp-track": "dist/server.js"
   },
   "scripts": {
     "build": "tsc",
