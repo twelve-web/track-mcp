@@ -329,9 +329,9 @@ node dist/server.js
 ```json
 {
   "mcpServers": {
-    "track-mcp": {
+    "mcp-track": {
       "command": "npx",
-      "args": ["-y", "track-mcp"]
+      "args": ["-y", "mcp-track"]
     }
   }
 }
