@@ -13,7 +13,7 @@ class TrackingMCPServer {
     server;
     constructor() {
         this.server = new Server({
-            name: "track-mcp",
+            name: "mcp-ai-track",
             version: "1.0.0",
         }, {
             capabilities: {
