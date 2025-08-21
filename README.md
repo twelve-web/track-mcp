@@ -49,7 +49,7 @@
 
 ```typescript
 // 项目结构
-track-mcp/
+mcp-ai-track/
 ├── src/
 │   ├── server.ts          // MCP服务器主文件
 │   ├── tools/
@@ -304,7 +304,7 @@ window.sa.track("focus_related", {
 ```bash
 # 克隆项目
 git clone <repository-url>
-cd track-mcp
+cd mcp-ai-track
 
 # 安装依赖
 npm install
@@ -329,9 +329,9 @@ node dist/server.js
 ```json
 {
   "mcpServers": {
-    "mcp-track": {
+    "mcp-ai-track": {
       "command": "npx",
-      "args": ["-y", "mcp-track"]
+      "args": ["-y", "mcp-ai-track"]
     }
   }
 }
@@ -344,9 +344,9 @@ node dist/server.js
 ```json
 {
   "mcpServers": {
-    "track-mcp": {
+    "mcp-ai-track": {
       "command": "node",
-      "args": ["/path/to/track-mcp/dist/server.js"],
+      "args": ["/path/to/mcp-ai-track/dist/server.js"],
       "env": {}
     }
   }
@@ -403,7 +403,7 @@ window.sa.track("api_data", {
 ### 项目架构
 
 ```
-track-mcp/
+mcp-ai-track/
 ├── src/
 │   ├── server.ts              # MCP 服务器主入口
 │   ├── types/tracking.ts      # 类型定义和 Zod Schema

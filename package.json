@@ -1,11 +1,11 @@
 {
-  "name": "mcp-track",
-  "version": "1.0.2",
+  "name": "mcp-ai-track",
+  "version": "1.0.0",
   "description": "MCP服务器，用于自动生成符合埋点标准的跟踪代码",
   "main": "dist/server.js",
   "type": "module",
   "bin": {
-    "mcp-track": "dist/server.js"
+    "mcp-ai-track": "dist/server.js"
   },
   "scripts": {
     "build": "tsc",
