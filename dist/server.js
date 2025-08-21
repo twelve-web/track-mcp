@@ -32,7 +32,7 @@ class TrackingMCPServer {
                 tools: [
                     {
                         name: "api_data",
-                        description: "Generate api_data event tracking code. Handles API call related tracking events with pre/success/failed states.",
+                        description: "Generate api_data event tracking code. Handles API call related tracking events with pre/success/failed states. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided.",
                         inputSchema: {
                             type: "object",
                             properties: {
@@ -77,11 +77,11 @@ class TrackingMCPServer {
                                 jiraKey: {
                                     type: "string",
                                     pattern: "^[A-Z]{4}-\\d{4}$",
-                                    description: "Optional: JIRA key in format XXXX-1234",
+                                    description: "Optional: JIRA key in format XXXX-1234. If not provided, tool will auto-extract from git branch or context.",
                                 },
                                 context: {
                                     type: "string",
-                                    description: "Optional: Code context",
+                                    description: "Optional: Code context for JIRA key extraction (e.g., file content, commit message, branch info). Helps auto-detect JIRA keys.",
                                 },
                                 extraInfo: {
                                     type: "object",
@@ -93,7 +93,7 @@ class TrackingMCPServer {
                     },
                     {
                         name: "web_click",
-                        description: "Generate $WebClick event tracking code. Handles page and popup click events.",
+                        description: "Generate $WebClick event tracking code. Handles page and popup click events. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided.",
                         inputSchema: {
                             type: "object",
                             properties: {
@@ -147,11 +147,11 @@ class TrackingMCPServer {
                                 jiraKey: {
                                     type: "string",
                                     pattern: "^[A-Z]{4}-\\d{4}$",
-                                    description: "Optional: JIRA key in format XXXX-1234",
+                                    description: "Optional: JIRA key in format XXXX-1234. If not provided, tool will auto-extract from git branch or context.",
                                 },
                                 context: {
                                     type: "string",
-                                    description: "Optional: Code context",
+                                    description: "Optional: Code context for JIRA key extraction (e.g., file content, commit message, branch info). Helps auto-detect JIRA keys.",
                                 },
                                 extraInfo: {
                                     type: "object",
@@ -163,7 +163,7 @@ class TrackingMCPServer {
                     },
                     {
                         name: "popup",
-                        description: "Generate Popup event tracking code. Handles popup display events.",
+                        description: "Generate Popup event tracking code. Handles popup display events. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided.",
                         inputSchema: {
                             type: "object",
                             properties: {
@@ -195,11 +195,11 @@ class TrackingMCPServer {
                                 jiraKey: {
                                     type: "string",
                                     pattern: "^[A-Z]{4}-\\d{4}$",
-                                    description: "Optional: JIRA key in format XXXX-1234",
+                                    description: "Optional: JIRA key in format XXXX-1234. If not provided, tool will auto-extract from git branch or context.",
                                 },
                                 context: {
                                     type: "string",
-                                    description: "Optional: Code context",
+                                    description: "Optional: Code context for JIRA key extraction (e.g., file content, commit message, branch info). Helps auto-detect JIRA keys.",
                                 },
                                 extraInfo: {
                                     type: "object",
