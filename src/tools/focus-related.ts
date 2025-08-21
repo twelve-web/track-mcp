@@ -102,6 +102,7 @@ function generateTrackingCode(params: FocusRelatedParams): string {
 
   const trackingObject: any = {
     fileName,
+    chineseDesc: params.chineseDesc,
   };
 
   if (jiraKey) {
@@ -123,6 +124,7 @@ function generateTrackingCode(params: FocusRelatedParams): string {
       code += `  jiraKey: "${jiraKey}",\n`;
     }
     code += `  fileName: "${fileName}",\n`;
+    code += `  chineseDesc: "${params.chineseDesc}",\n`;
     code += `  fileValue: window.sa.fv()\n});`;
   } else {
     code += `window.sa.track("focus_related", ${JSON.stringify(
@@ -147,6 +149,7 @@ export async function handleFocusRelatedTool(args: unknown): Promise<any> {
     // 构建事件对象
     const event: TrackingEvent = {
       eventType: EventType.FOCUS_RELATED,
+
       fileName: buildFileName(validatedParams),
       fileValue: buildFileValue(validatedParams),
       jiraKey:

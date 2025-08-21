@@ -81,6 +81,7 @@ function generateTrackingCode(params: PopupParams): string {
 
   const trackingObject: any = {
     fileName,
+    chineseDesc: params.chineseDesc,
   };
 
   if (jiraKey) {
@@ -99,6 +100,7 @@ function generateTrackingCode(params: PopupParams): string {
       code += `  jiraKey: "${jiraKey}",\n`;
     }
     code += `  fileName: "${fileName}",\n`;
+    code += `  chineseDesc: "${params.chineseDesc}",\n`;
     code += `  fileValue: window.sa.fv()\n});`;
   } else {
     code += `window.sa.track("Popup", ${JSON.stringify(

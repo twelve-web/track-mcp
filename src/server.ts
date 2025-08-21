@@ -53,7 +53,7 @@ class TrackingMCPServer {
           {
             name: "api_data",
             description:
-              "Generate api_data event tracking code. Handles API call related tracking events with pre/success/failed states. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided.",
+              "Generate api_data event tracking code. Handles API call related tracking events with pre/success/failed states. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided. 🔑 JIRA KEY REMINDER: If you know the JIRA task number (format: XXXX-1234), please provide it in jiraKey parameter or include it in context - it helps track development tasks! ⚠️ REQUIRED: You MUST provide chineseDesc parameter - generate a concise Chinese description (max 20 chars) based on the API context, e.g. '用户登录请求', '订单支付成功', '获取用户信息'.",
             inputSchema: {
               type: "object",
               properties: {
@@ -102,7 +102,7 @@ class TrackingMCPServer {
                   type: "string",
                   pattern: "^[A-Z]{4}-\\d{4}$",
                   description:
-                    "Optional: JIRA key in format XXXX-1234. If not provided, tool will auto-extract from git branch or context.",
+                    "RECOMMENDED: JIRA key in format XXXX-1234 (e.g., PROJ-1234, TASK-5678). Helps track development tasks! If not provided, tool will auto-extract from git branch or context, but manual input is preferred when available.",
                 },
                 context: {
                   type: "string",
@@ -113,7 +113,7 @@ class TrackingMCPServer {
                   type: "string",
                   maxLength: 20,
                   description:
-                    "Required: Chinese description of the event (max 20 characters). AI should generate based on context.",
+                    "MANDATORY: Chinese description of the event (max 20 characters). You must analyze the API context and generate appropriate Chinese text. Examples: '用户登录请求', '获取订单数据', '支付接口调用'. DO NOT skip this parameter!",
                 },
               },
               required: ["state", "action", "description", "chineseDesc"],
@@ -122,7 +122,7 @@ class TrackingMCPServer {
           {
             name: "web_click",
             description:
-              "Generate $WebClick event tracking code. Handles page and popup click events. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided.",
+              "Generate $WebClick event tracking code. Handles page and popup click events. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided. 🔑 JIRA KEY REMINDER: If you know the JIRA task number (format: XXXX-1234), please provide it in jiraKey parameter or include it in context - it helps track development tasks! ⚠️ REQUIRED: You MUST provide chineseDesc parameter - generate a concise Chinese description (max 20 chars) based on the click context, e.g. '提交订单按钮', '关闭弹窗', '下一步操作'.",
             inputSchema: {
               type: "object",
               properties: {
@@ -181,7 +181,7 @@ class TrackingMCPServer {
                   type: "string",
                   pattern: "^[A-Z]{4}-\\d{4}$",
                   description:
-                    "Optional: JIRA key in format XXXX-1234. If not provided, tool will auto-extract from git branch or context.",
+                    "RECOMMENDED: JIRA key in format XXXX-1234 (e.g., PROJ-1234, TASK-5678). Helps track development tasks! If not provided, tool will auto-extract from git branch or context, but manual input is preferred when available.",
                 },
                 context: {
                   type: "string",
@@ -192,7 +192,7 @@ class TrackingMCPServer {
                   type: "string",
                   maxLength: 20,
                   description:
-                    "Required: Chinese description of the event (max 20 characters). AI should generate based on context.",
+                    "MANDATORY: Chinese description of the event (max 20 characters). You must analyze the click context and generate appropriate Chinese text. Examples: '提交订单按钮', '关闭弹窗', '下一步操作'. DO NOT skip this parameter!",
                 },
               },
               required: ["subject", "scene", "description", "chineseDesc"],
@@ -201,7 +201,7 @@ class TrackingMCPServer {
           {
             name: "popup",
             description:
-              "Generate Popup event tracking code. Handles popup display events. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided.",
+              "Generate Popup event tracking code. Handles popup display events. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided. 🔑 JIRA KEY REMINDER: If you know the JIRA task number (format: XXXX-1234), please provide it in jiraKey parameter or include it in context - it helps track development tasks! ⚠️ REQUIRED: You MUST provide chineseDesc parameter - generate a concise Chinese description (max 20 chars) based on the popup context, e.g. '确认支付弹窗', '用户信息收集', '操作提醒框'.",
             inputSchema: {
               type: "object",
               properties: {
@@ -237,7 +237,7 @@ class TrackingMCPServer {
                   type: "string",
                   pattern: "^[A-Z]{4}-\\d{4}$",
                   description:
-                    "Optional: JIRA key in format XXXX-1234. If not provided, tool will auto-extract from git branch or context.",
+                    "RECOMMENDED: JIRA key in format XXXX-1234 (e.g., PROJ-1234, TASK-5678). Helps track development tasks! If not provided, tool will auto-extract from git branch or context, but manual input is preferred when available.",
                 },
                 context: {
                   type: "string",
@@ -248,7 +248,7 @@ class TrackingMCPServer {
                   type: "string",
                   maxLength: 20,
                   description:
-                    "Required: Chinese description of the event (max 20 characters). AI should generate based on context.",
+                    "MANDATORY: Chinese description of the event (max 20 characters). You must analyze the popup context and generate appropriate Chinese text. Examples: '确认支付弹窗', '用户信息收集', '操作提醒框'. DO NOT skip this parameter!",
                 },
               },
               required: ["scene", "description", "chineseDesc"],
@@ -257,7 +257,7 @@ class TrackingMCPServer {
           {
             name: "focus_related",
             description:
-              "Generate focus_related event tracking code. Handles element focus events.",
+              "Generate focus_related event tracking code. Handles element focus events. 🎯 SMART JIRA DETECTION: Automatically extracts JIRA keys from git branch names or code context when not explicitly provided. 🔑 JIRA KEY REMINDER: If you know the JIRA task number (format: XXXX-1234), please provide it in jiraKey parameter or include it in context - it helps track development tasks! ⚠️ REQUIRED: You MUST provide chineseDesc parameter - generate a concise Chinese description (max 20 chars) based on the focus context, e.g. '输入手机号', '选择城市', '搜索用户'.",
             inputSchema: {
               type: "object",
               properties: {
@@ -300,7 +300,7 @@ class TrackingMCPServer {
                   type: "string",
                   pattern: "^[A-Z]{4}-\\d{4}$",
                   description:
-                    "Optional: JIRA key in format XXXX-1234. If not provided, tool will auto-extract from git branch or context.",
+                    "RECOMMENDED: JIRA key in format XXXX-1234 (e.g., PROJ-1234, TASK-5678). Helps track development tasks! If not provided, tool will auto-extract from git branch or context, but manual input is preferred when available.",
                 },
                 context: {
                   type: "string",
@@ -311,7 +311,7 @@ class TrackingMCPServer {
                   type: "string",
                   maxLength: 20,
                   description:
-                    "Required: Chinese description of the event (max 20 characters). AI should generate based on context.",
+                    "MANDATORY: Chinese description of the event (max 20 characters). You must analyze the focus context and generate appropriate Chinese text. Examples: '输入手机号', '选择城市', '搜索用户'. DO NOT skip this parameter!",
                 },
               },
               required: ["subject", "focus", "description", "chineseDesc"],
