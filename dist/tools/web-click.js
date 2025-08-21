@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { execSync } from "child_process";
 import { WebClickParamsSchema, EventType, } from "../types/tracking.js";
 // 辅助函数：构建fileName
 function buildFileName(params) {
@@ -14,12 +15,39 @@ function buildFileValue(params) {
     // 使用window.sa.fv()获取当前路由
     return "window.sa.fv()";
 }
+// 获取当前git分支名
+function getCurrentGitBranch() {
+    try {
+        const branch = execSync("git rev-parse --abbrev-ref HEAD", {
+            encoding: "utf8",
+            cwd: process.cwd(),
+            timeout: 5000,
+        }).trim();
+        return branch;
+    }
+    catch (error) {
+        console.warn("Failed to get git branch:", error);
+        return undefined;
+    }
+}
 // 辅助函数：提取JIRA Key
 function extractJiraKey(context) {
-    if (!context)
-        return undefined;
-    const jiraKeyMatch = context.match(/([A-Z]{4}-\d{4})/);
-    return jiraKeyMatch ? jiraKeyMatch[1] : undefined;
+    // 首先尝试从 context 中提取
+    if (context) {
+        const jiraKeyMatch = context.match(/([A-Z]{4}-\d{4})/);
+        if (jiraKeyMatch) {
+            return jiraKeyMatch[1];
+        }
+    }
+    // 如果 context 中没有，尝试从当前 git 分支名中提取
+    const gitBranch = getCurrentGitBranch();
+    if (gitBranch) {
+        const jiraKeyMatch = gitBranch.match(/([A-Z]{4}-\d{4})/);
+        if (jiraKeyMatch) {
+            return jiraKeyMatch[1];
+        }
+    }
+    return undefined;
 }
 // 生成埋点代码
 function generateTrackingCode(params) {

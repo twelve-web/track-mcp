@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { execSync } from "child_process";
 import {
   PopupParamsSchema,
   PopupParams,
@@ -23,12 +24,41 @@ function buildFileValue(params: PopupParams): string {
   return "window.sa.fv()";
 }
 
+// 获取当前git分支名
+function getCurrentGitBranch(): string | undefined {
+  try {
+    const branch = execSync("git rev-parse --abbrev-ref HEAD", {
+      encoding: "utf8",
+      cwd: process.cwd(),
+      timeout: 5000,
+    }).trim();
+    return branch;
+  } catch (error) {
+    console.warn("Failed to get git branch:", error);
+    return undefined;
+  }
+}
+
 // 辅助函数：提取JIRA Key
 function extractJiraKey(context?: string): string | undefined {
-  if (!context) return undefined;
+  // 首先尝试从 context 中提取
+  if (context) {
+    const jiraKeyMatch = context.match(/([A-Z]{4}-\d{4})/);
+    if (jiraKeyMatch) {
+      return jiraKeyMatch[1];
+    }
+  }
 
-  const jiraKeyMatch = context.match(/([A-Z]{4}-\d{4})/);
-  return jiraKeyMatch ? jiraKeyMatch[1] : undefined;
+  // 如果 context 中没有，尝试从当前 git 分支名中提取
+  const gitBranch = getCurrentGitBranch();
+  if (gitBranch) {
+    const jiraKeyMatch = gitBranch.match(/([A-Z]{4}-\d{4})/);
+    if (jiraKeyMatch) {
+      return jiraKeyMatch[1];
+    }
+  }
+
+  return undefined;
 }
 
 // 获取场景说明
