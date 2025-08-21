@@ -79,10 +79,6 @@ function generateTrackingCode(params: WebClickParams): string {
     trackingObject.fileValue = fileValue;
   }
 
-  if (params.extraInfo) {
-    trackingObject.extraInfo = params.extraInfo;
-  }
-
   let code = `// ${
     params.subject === "page" ? "Page" : "Popup"
   } click event tracking\n`;
@@ -93,15 +89,7 @@ function generateTrackingCode(params: WebClickParams): string {
       code += `  jiraKey: "${jiraKey}",\n`;
     }
     code += `  fileName: "${fileName}",\n`;
-    code += `  fileValue: window.sa.fv()`;
-    if (params.extraInfo) {
-      code += `,\n  extraInfo: ${JSON.stringify(
-        params.extraInfo,
-        null,
-        2
-      ).replace(/\n/g, "\n  ")}`;
-    }
-    code += `\n});`;
+    code += `  fileValue: window.sa.fv()\n});`;
   } else {
     code += `window.sa.track("$WebClick", ${JSON.stringify(
       trackingObject,
@@ -129,7 +117,7 @@ export async function handleWebClickTool(args: unknown): Promise<any> {
       fileValue: buildFileValue(validatedParams),
       jiraKey:
         validatedParams.jiraKey || extractJiraKey(validatedParams.context),
-      extraInfo: validatedParams.extraInfo,
+      chineseDesc: validatedParams.chineseDesc,
     };
 
     return {
@@ -153,8 +141,8 @@ ${code}
 **Event Details:**
 - **FileName**: ${event.fileName}
 - **FileValue**: ${event.fileValue}
+- **Chinese Description**: ${event.chineseDesc}
 ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
-${event.extraInfo ? `- **Extra Info**: ${JSON.stringify(event.extraInfo)}` : ""}
 
 **Usage Instructions:**
 1. Add this code in the click event handler

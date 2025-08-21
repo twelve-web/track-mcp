@@ -22,26 +22,26 @@ export declare const BaseParamsSchema: z.ZodObject<{
     business: z.ZodDefault<z.ZodOptional<z.ZodEnum<["health", "insurance", "raisefund"]>>>;
     jiraKey: z.ZodOptional<z.ZodString>;
     context: z.ZodOptional<z.ZodString>;
-    extraInfo: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+    chineseDesc: z.ZodString;
 }, "strip", z.ZodTypeAny, {
     environment: "h5" | "wxmp" | "alipaymp" | "ksmp" | "app";
     business: "health" | "insurance" | "raisefund";
+    chineseDesc: string;
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
 }, {
+    chineseDesc: string;
     environment?: "h5" | "wxmp" | "alipaymp" | "ksmp" | "app" | undefined;
     business?: "health" | "insurance" | "raisefund" | undefined;
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
 }>;
 export declare const ApiDataParamsSchema: z.ZodObject<{
     environment: z.ZodDefault<z.ZodOptional<z.ZodEnum<["h5", "wxmp", "alipaymp", "ksmp", "app"]>>>;
     business: z.ZodDefault<z.ZodOptional<z.ZodEnum<["health", "insurance", "raisefund"]>>>;
     jiraKey: z.ZodOptional<z.ZodString>;
     context: z.ZodOptional<z.ZodString>;
-    extraInfo: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+    chineseDesc: z.ZodString;
 } & {
     state: z.ZodEnum<["pre", "success", "failed"]>;
     action: z.ZodEnum<["order", "login", "imageupload", "get", "add", "update", "delete"]>;
@@ -50,14 +50,15 @@ export declare const ApiDataParamsSchema: z.ZodObject<{
 }, "strip", z.ZodTypeAny, {
     environment: "h5" | "wxmp" | "alipaymp" | "ksmp" | "app";
     business: "health" | "insurance" | "raisefund";
+    chineseDesc: string;
     state: "pre" | "success" | "failed";
     action: "order" | "login" | "imageupload" | "get" | "add" | "update" | "delete";
     description: string;
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
     apiPath?: string | undefined;
 }, {
+    chineseDesc: string;
     state: "pre" | "success" | "failed";
     action: "order" | "login" | "imageupload" | "get" | "add" | "update" | "delete";
     description: string;
@@ -65,7 +66,6 @@ export declare const ApiDataParamsSchema: z.ZodObject<{
     business?: "health" | "insurance" | "raisefund" | undefined;
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
     apiPath?: string | undefined;
 }>;
 export declare const WebClickParamsSchema: z.ZodObject<{
@@ -73,7 +73,7 @@ export declare const WebClickParamsSchema: z.ZodObject<{
     business: z.ZodDefault<z.ZodOptional<z.ZodEnum<["health", "insurance", "raisefund"]>>>;
     jiraKey: z.ZodOptional<z.ZodString>;
     context: z.ZodOptional<z.ZodString>;
-    extraInfo: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+    chineseDesc: z.ZodString;
 } & {
     subject: z.ZodEnum<["page", "pop"]>;
     scene: z.ZodEnum<["order", "condition", "banner", "promotion", "progress", "recomm", "tabbar"]>;
@@ -82,14 +82,15 @@ export declare const WebClickParamsSchema: z.ZodObject<{
 }, "strip", z.ZodTypeAny, {
     environment: "h5" | "wxmp" | "alipaymp" | "ksmp" | "app";
     business: "health" | "insurance" | "raisefund";
+    chineseDesc: string;
     description: "laststep" | "nextstep" | "continue" | "submit" | "receive" | "confirm" | "close";
     subject: "pop" | "page";
     scene: "order" | "condition" | "banner" | "promotion" | "progress" | "recomm" | "tabbar";
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
     pageRoute?: string | undefined;
 }, {
+    chineseDesc: string;
     description: "laststep" | "nextstep" | "continue" | "submit" | "receive" | "confirm" | "close";
     subject: "pop" | "page";
     scene: "order" | "condition" | "banner" | "promotion" | "progress" | "recomm" | "tabbar";
@@ -97,7 +98,6 @@ export declare const WebClickParamsSchema: z.ZodObject<{
     business?: "health" | "insurance" | "raisefund" | undefined;
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
     pageRoute?: string | undefined;
 }>;
 export declare const PopupParamsSchema: z.ZodObject<{
@@ -105,7 +105,7 @@ export declare const PopupParamsSchema: z.ZodObject<{
     business: z.ZodDefault<z.ZodOptional<z.ZodEnum<["health", "insurance", "raisefund"]>>>;
     jiraKey: z.ZodOptional<z.ZodString>;
     context: z.ZodOptional<z.ZodString>;
-    extraInfo: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+    chineseDesc: z.ZodString;
 } & {
     scene: z.ZodEnum<["splash", "collection", "remind", "confirmationmodal"]>;
     description: z.ZodString;
@@ -113,20 +113,20 @@ export declare const PopupParamsSchema: z.ZodObject<{
 }, "strip", z.ZodTypeAny, {
     environment: "h5" | "wxmp" | "alipaymp" | "ksmp" | "app";
     business: "health" | "insurance" | "raisefund";
+    chineseDesc: string;
     description: string;
     scene: "splash" | "collection" | "remind" | "confirmationmodal";
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
     pageRoute?: string | undefined;
 }, {
+    chineseDesc: string;
     description: string;
     scene: "splash" | "collection" | "remind" | "confirmationmodal";
     environment?: "h5" | "wxmp" | "alipaymp" | "ksmp" | "app" | undefined;
     business?: "health" | "insurance" | "raisefund" | undefined;
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
     pageRoute?: string | undefined;
 }>;
 export declare const FocusRelatedParamsSchema: z.ZodObject<{
@@ -134,7 +134,7 @@ export declare const FocusRelatedParamsSchema: z.ZodObject<{
     business: z.ZodDefault<z.ZodOptional<z.ZodEnum<["health", "insurance", "raisefund"]>>>;
     jiraKey: z.ZodOptional<z.ZodString>;
     context: z.ZodOptional<z.ZodString>;
-    extraInfo: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+    chineseDesc: z.ZodString;
 } & {
     subject: z.ZodEnum<["page", "pop"]>;
     focus: z.ZodEnum<["focus", "blur"]>;
@@ -144,21 +144,21 @@ export declare const FocusRelatedParamsSchema: z.ZodObject<{
     focus: "focus" | "blur";
     environment: "h5" | "wxmp" | "alipaymp" | "ksmp" | "app";
     business: "health" | "insurance" | "raisefund";
+    chineseDesc: string;
     description: string;
     subject: "pop" | "page";
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
     pageRoute?: string | undefined;
 }, {
     focus: "focus" | "blur";
+    chineseDesc: string;
     description: string;
     subject: "pop" | "page";
     environment?: "h5" | "wxmp" | "alipaymp" | "ksmp" | "app" | undefined;
     business?: "health" | "insurance" | "raisefund" | undefined;
     jiraKey?: string | undefined;
     context?: string | undefined;
-    extraInfo?: Record<string, any> | undefined;
     pageRoute?: string | undefined;
 }>;
 export type ApiDataParams = z.infer<typeof ApiDataParamsSchema>;
@@ -183,6 +183,6 @@ export interface TrackingEvent {
     jiraKey?: string;
     fileName: string;
     fileValue?: string;
-    extraInfo?: Record<string, any>;
+    chineseDesc: string;
 }
 //# sourceMappingURL=tracking.d.ts.map

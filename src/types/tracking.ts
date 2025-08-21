@@ -84,7 +84,7 @@ export const BaseParamsSchema = z.object({
     .regex(/^[A-Z]{4}-\d{4}$/)
     .optional(),
   context: z.string().optional(),
-  extraInfo: z.record(z.any()).optional(),
+  chineseDesc: z.string().max(20, "中文描述不能超过20个字符"),
 });
 
 // API数据事件参数Schema
@@ -148,5 +148,5 @@ export interface TrackingEvent {
   jiraKey?: string;
   fileName: string;
   fileValue?: string;
-  extraInfo?: Record<string, any>;
+  chineseDesc: string;
 }

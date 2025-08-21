@@ -8,7 +8,7 @@ You are an expert frontend engineer, you are skilled in the work of event report
 ## Project introduction
 - This is a H5 project.
 - A Uniapp project
-- You can find page route in pages.json: [pages.json](mdc:src/pages.json), $pageview event's [route] param equal to the \`path\` attribute.
+- You can find page route in pages.json: [pages.json](mdc:src/pages.json), the route param equal to the \`path\` attribute.
 - this project's Environment is \`h5\`, you cannot change it.
 - this project's Business is \`health\`, you cannot change it.
 
@@ -69,11 +69,10 @@ window.sa.track("EventType", {
 export const EVENT_TRACKING_STANDARD_SUMMARY = `Event Tracking Standard Summary
 
 ### Event Types:
-1. **$pageview**: Exposure event when user visits page
-2. **api_data**: API call related events (pre/success/failed states)
-3. **$WebClick**: Page or popup click events
-4. **Popup**: Dialog/Modal/Popup display events
-5. **focus_related**: Element focus events (onfocus/onblur)
+1. **api_data**: API call related events (pre/success/failed states)
+2. **$WebClick**: Page or popup click events
+3. **Popup**: Dialog/Modal/Popup display events
+4. **focus_related**: Element focus events (onfocus/onblur)
 
 ### Parameter Specifications:
 

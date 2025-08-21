@@ -109,12 +109,14 @@ class TrackingMCPServer {
                   description:
                     "Optional: Code context for JIRA key extraction (e.g., file content, commit message, branch info). Helps auto-detect JIRA keys.",
                 },
-                extraInfo: {
-                  type: "object",
-                  description: "Optional: Extra information object",
+                chineseDesc: {
+                  type: "string",
+                  maxLength: 20,
+                  description:
+                    "Required: Chinese description of the event (max 20 characters). AI should generate based on context.",
                 },
               },
-              required: ["state", "action", "description"],
+              required: ["state", "action", "description", "chineseDesc"],
             },
           },
           {
@@ -186,12 +188,14 @@ class TrackingMCPServer {
                   description:
                     "Optional: Code context for JIRA key extraction (e.g., file content, commit message, branch info). Helps auto-detect JIRA keys.",
                 },
-                extraInfo: {
-                  type: "object",
-                  description: "Optional: Extra information object",
+                chineseDesc: {
+                  type: "string",
+                  maxLength: 20,
+                  description:
+                    "Required: Chinese description of the event (max 20 characters). AI should generate based on context.",
                 },
               },
-              required: ["subject", "scene", "description"],
+              required: ["subject", "scene", "description", "chineseDesc"],
             },
           },
           {
@@ -240,12 +244,14 @@ class TrackingMCPServer {
                   description:
                     "Optional: Code context for JIRA key extraction (e.g., file content, commit message, branch info). Helps auto-detect JIRA keys.",
                 },
-                extraInfo: {
-                  type: "object",
-                  description: "Optional: Extra information object",
+                chineseDesc: {
+                  type: "string",
+                  maxLength: 20,
+                  description:
+                    "Required: Chinese description of the event (max 20 characters). AI should generate based on context.",
                 },
               },
-              required: ["scene", "description"],
+              required: ["scene", "description", "chineseDesc"],
             },
           },
           {
@@ -293,18 +299,22 @@ class TrackingMCPServer {
                 jiraKey: {
                   type: "string",
                   pattern: "^[A-Z]{4}-\\d{4}$",
-                  description: "Optional: JIRA key in format XXXX-1234",
+                  description:
+                    "Optional: JIRA key in format XXXX-1234. If not provided, tool will auto-extract from git branch or context.",
                 },
                 context: {
                   type: "string",
-                  description: "Optional: Code context",
+                  description:
+                    "Optional: Code context for JIRA key extraction (e.g., file content, commit message, branch info). Helps auto-detect JIRA keys.",
                 },
-                extraInfo: {
-                  type: "object",
-                  description: "Optional: Extra information object",
+                chineseDesc: {
+                  type: "string",
+                  maxLength: 20,
+                  description:
+                    "Required: Chinese description of the event (max 20 characters). AI should generate based on context.",
                 },
               },
-              required: ["subject", "focus", "description"],
+              required: ["subject", "focus", "description", "chineseDesc"],
             },
           },
         ],

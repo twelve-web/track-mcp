@@ -92,9 +92,6 @@ function generateTrackingCode(params) {
     if (fileValue !== "window.sa.fv()") {
         trackingObject.fileValue = fileValue;
     }
-    if (params.extraInfo) {
-        trackingObject.extraInfo = params.extraInfo;
-    }
     const { baseType, context } = getDescriptionTypeInfo(params.description);
     let code = `// ${params.subject === "page" ? "Page" : "Popup"} ${baseType} ${params.focus} event tracking\n`;
     if (fileValue === "window.sa.fv()") {
@@ -103,11 +100,7 @@ function generateTrackingCode(params) {
             code += `  jiraKey: "${jiraKey}",\n`;
         }
         code += `  fileName: "${fileName}",\n`;
-        code += `  fileValue: window.sa.fv()`;
-        if (params.extraInfo) {
-            code += `,\n  extraInfo: ${JSON.stringify(params.extraInfo, null, 2).replace(/\n/g, "\n  ")}`;
-        }
-        code += `\n});`;
+        code += `  fileValue: window.sa.fv()\n});`;
     }
     else {
         code += `window.sa.track("focus_related", ${JSON.stringify(trackingObject, null, 2)});`;
@@ -127,7 +120,7 @@ export async function handleFocusRelatedTool(args) {
             fileName: buildFileName(validatedParams),
             fileValue: buildFileValue(validatedParams),
             jiraKey: validatedParams.jiraKey || extractJiraKey(validatedParams.context),
-            extraInfo: validatedParams.extraInfo,
+            chineseDesc: validatedParams.chineseDesc,
         };
         const { baseType, context, explanation } = getDescriptionTypeInfo(validatedParams.description);
         return {
@@ -151,8 +144,8 @@ ${code}
 **Event Details:**
 - **FileName**: ${event.fileName}
 - **FileValue**: ${event.fileValue}
+- **Chinese Description**: ${event.chineseDesc}
 ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
-${event.extraInfo ? `- **Extra Info**: ${JSON.stringify(event.extraInfo)}` : ""}
 
 **Usage Instructions:**
 1. Add this code in the ${validatedParams.focus}() event handler
