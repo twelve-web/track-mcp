@@ -1,6 +1,6 @@
 {
   "name": "mcp-ai-track",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "MCP服务器，用于自动生成符合埋点标准的跟踪代码",
   "main": "dist/server.js",
   "type": "module",
