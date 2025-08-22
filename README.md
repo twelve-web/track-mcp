@@ -92,17 +92,14 @@
 
 ### 自动配置
 
-- **默认值**: environment=h5, business=health
-- **JIRA 集成**: 自动从 git 分支提取 JIRA Key (格式: XXXX-1234)
-- **路由处理**: 支持 Uniapp 路由格式转换
+- **环境、业务默认值**:环境：environment=h5,业务： business=health （可手动指定 AI 更换）
+- **JIRA 集成**: 自动从 git 分支提取 JIRA Key (格式: XXXX-1234) (分支名必须包含 XXXX-1234，也可手动指定 AI 更换)
 
 ### 可选参数
 
 - `jiraKey`: JIRA 任务号
-- `pageRoute`: 页面路由
-- `apiPath`: API 路径
-- `context`: 代码上下文
-- `extraInfo`: 额外信息对象
+- `environment`: 环境
+- `business`:业务
 
 ### 输出格式
 
