@@ -10,18 +10,28 @@ import {
 // 辅助函数：构建fileName
 function buildFileName(params: FocusRelatedParams): string {
   const { environment, business, subject, focus, description } = params;
+
+  // 验证description必须是英文
+  if (/[\u4e00-\u9fff]/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "inputname", "inputphone", "selectcity"`
+    );
+  }
+
   return `${environment}_${business}_${subject}_${focus}_${description}`;
 }
 
 // 辅助函数：生成fileValue
 function buildFileValue(params: FocusRelatedParams): string {
-  if (params.pageRoute) {
-    // 转换页面路由为下划线格式
-    return params.pageRoute.replace(/\//g, "_");
+  // 根据subject决定fileValue
+  if (params.subject === "pop") {
+    // 如果是弹窗，fileValue和fileName相同
+    const { environment, business, subject, focus, description } = params;
+    return `${environment}_${business}_${subject}_${focus}_${description}`;
+  } else {
+    // 如果是页面，直接使用window.sa.fv()
+    return "window.sa.fv()";
   }
-
-  // 使用window.sa.fv()获取当前路由
-  return "window.sa.fv()";
 }
 
 // 获取当前git分支名
@@ -203,8 +213,15 @@ ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
 4. **建议位置**: 在input、select或其他可聚焦元素的${
             validatedParams.focus
           }事件回调中
+5. **fileValue规则**: ${
+            validatedParams.subject === "pop"
+              ? "pop类型fileValue和fileName相同"
+              : "page类型使用window.sa.fv()"
+          }
 
-**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！`,
+**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！
+
+**🔍 组件事件提醒**: 注意组件emit事件，必须在父组件中添加事件跟踪，不能修改子组件代码。`,
         },
       ],
     };
@@ -230,7 +247,7 @@ ${errorMessages}
 **Required Parameters:**
 - **subject**: page | pop
 - **focus**: focus | blur
-- **description**: Must follow pattern: (input|select|search) + context
+- **description**: Must follow pattern: (input|select|search) + context (🚨 MUST be English only, NO Chinese characters allowed!)
   - Examples: inputname, inputphone, selectsex, selectcity, searchuser, searchproduct
 
 **Optional Parameters:**
@@ -242,10 +259,12 @@ ${errorMessages}
 - **extraInfo**: Additional information object
 
 **Description Pattern Details:**
-- **input** + context: Input element focus event (e.g., inputname, inputphone)
-- **select** + context: Select operation (e.g., selectsex, selectcity)  
-- **search** + context: Search operation (e.g., searchuser, searchproduct)
-- Context should be lowercase and concatenated without delimiters`,
+- **input** + context: Input element focus event (🚨 MUST be English only, e.g., inputname, inputphone)
+- **select** + context: Select operation (🚨 MUST be English only, e.g., selectsex, selectcity)  
+- **search** + context: Search operation (🚨 MUST be English only, e.g., searchuser, searchproduct)
+- Context should be lowercase and concatenated without delimiters
+
+**🔍 组件事件提醒**: 注意组件emit事件，必须在父组件中添加事件跟踪，不能修改子组件代码。`,
           },
         ],
         isError: true,

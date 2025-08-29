@@ -10,17 +10,20 @@ import {
 // 辅助函数：构建fileName
 function buildFileName(params: PopupParams): string {
   const { environment, business, scene, description } = params;
+
+  // 验证description必须是英文
+  if (/[\u4e00-\u9fff]/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "sportcheckinpage", "userinfo", "paymentconfirm"`
+    );
+  }
+
   return `${environment}_${business}_${scene}_${description}`;
 }
 
 // 辅助函数：生成fileValue
 function buildFileValue(params: PopupParams): string {
-  if (params.pageRoute) {
-    // 转换页面路由为下划线格式
-    return params.pageRoute.replace(/\//g, "_");
-  }
-
-  // 使用window.sa.fv()获取当前路由
+  // Popup事件直接使用window.sa.fv()
   return "window.sa.fv()";
 }
 
@@ -166,7 +169,9 @@ ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
 3. **场景匹配**: 确保scene参数与弹窗的用途和行为相匹配
 4. **建议位置**: 在弹窗组件的mounted、show或visible状态变化时插入
 
-**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！`,
+**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！
+
+**🔍 组件事件提醒**: 注意组件emit事件，必须在父组件中添加事件跟踪，不能修改子组件代码。`,
         },
       ],
     };
@@ -191,7 +196,7 @@ ${errorMessages}
 
 **Required Parameters:**
 - **scene**: splash | collection | remind | confirmationmodal
-- **description**: Custom description based on popup purpose (context-dependent, no fixed specification)
+- **description**: Custom description based on popup purpose (🚨 MUST be English only, NO Chinese characters allowed! Examples: "sportcheckinpage", "userinfo", "paymentconfirm")
 
 **Optional Parameters:**
 - **pageRoute**: Page route (Uniapp format, pages/ prefix removed)
@@ -205,7 +210,9 @@ ${errorMessages}
 - **splash**: Immediately show after page mounted
 - **collection**: Collect user information (address, name, phone, etc.)
 - **remind**: Needs user to double-confirm or supplement information
-- **confirmationmodal**: Interrupt user operation path and guide decision-making`,
+- **confirmationmodal**: Interrupt user operation path and guide decision-making
+
+**🔍 组件事件提醒**: 注意组件emit事件，必须在父组件中添加事件跟踪，不能修改子组件代码。`,
           },
         ],
         isError: true,

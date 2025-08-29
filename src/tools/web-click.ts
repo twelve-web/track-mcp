@@ -10,18 +10,28 @@ import {
 // 辅助函数：构建fileName
 function buildFileName(params: WebClickParams): string {
   const { environment, business, subject, scene, description } = params;
+
+  // 验证description必须是英文
+  if (/[\u4e00-\u9fff]/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "submit", "confirm", "close"`
+    );
+  }
+
   return `${environment}_${business}_${subject}_${scene}_${description}`;
 }
 
 // 辅助函数：生成fileValue
 function buildFileValue(params: WebClickParams): string {
-  if (params.pageRoute) {
-    // 转换页面路由为下划线格式
-    return params.pageRoute.replace(/\//g, "_");
+  // 根据subject决定fileValue
+  if (params.subject === "pop") {
+    // 如果是弹窗，fileValue和fileName相同
+    const { environment, business, subject, scene, description } = params;
+    return `${environment}_${business}_${subject}_${scene}_${description}`;
+  } else {
+    // 如果是页面，直接使用window.sa.fv()
+    return "window.sa.fv()";
   }
-
-  // 使用window.sa.fv()获取当前路由
-  return "window.sa.fv()";
 }
 
 // 获取当前git分支名
@@ -157,8 +167,15 @@ ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
 3. **位置确认**: 确保subject参数正确反映了元素位置(${
             validatedParams.subject === "page" ? "页面" : "弹窗覆盖层"
           })
+4. **fileValue规则**: ${
+            validatedParams.subject === "pop"
+              ? "pop类型fileValue和fileName相同"
+              : "page类型使用window.sa.fv()"
+          }
 
-**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！`,
+**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！
+
+**🔍 组件事件提醒**: 注意组件emit事件，必须在父组件中添加事件跟踪，不能修改子组件代码。`,
         },
       ],
     };
@@ -184,7 +201,7 @@ ${errorMessages}
 **Required Parameters:**
 - **subject**: page | pop
 - **scene**: order | condition | banner | promotion | progress | recomm | tabbar
-- **description**: laststep | nextstep | continue | submit | receive | confirm | close
+- **description**: laststep | nextstep | continue | submit | receive | confirm | close (🚨 MUST be English only, NO Chinese characters allowed!)
 
 **Optional Parameters:**
 - **pageRoute**: Page route (Uniapp format, pages/ prefix removed)
@@ -192,7 +209,9 @@ ${errorMessages}
 - **environment**: h5 (default)
 - **business**: health (default)
 - **context**: Code context for JIRA key extraction
-- **extraInfo**: Additional information object`,
+- **extraInfo**: Additional information object
+
+**🔍 组件事件提醒**: 注意组件emit事件，必须在父组件中添加事件跟踪，不能修改子组件代码。`,
           },
         ],
         isError: true,

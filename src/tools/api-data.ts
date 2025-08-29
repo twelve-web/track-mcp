@@ -10,6 +10,14 @@ import {
 // 辅助函数：构建fileName
 function buildFileName(params: ApiDataParams): string {
   const { environment, business, state, action, description } = params;
+
+  // 验证description必须是英文
+  if (/[\u4e00-\u9fff]/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "userlogin", "getuserinfo", "orderpayment"`
+    );
+  }
+
   return `${environment}_${business}_${state}_${action}_${description}`;
 }
 
@@ -162,7 +170,9 @@ ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
 2. **确保时机正确**: 代码执行时机必须与state参数(${validatedParams.state})一致
 3. **自动上报**: 代码执行时会自动向服务器发送埋点数据
 
-**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！`,
+**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！
+
+**🔍 组件事件提醒**: 注意组件emit事件，必须在父组件中添加事件跟踪，不能修改子组件代码。`,
         },
       ],
     };
@@ -188,7 +198,7 @@ ${errorMessages}
 **Required Parameters:**
 - **state**: pre | success | failed
 - **action**: order | login | imageupload | get | add | update | delete  
-- **description**: Custom description based on API function (e.g., phone, gominepage, userinfo)
+- **description**: Custom description based on API function (🚨 MUST be English only, NO Chinese characters allowed! Examples: "userlogin", "getuserinfo", "orderpayment")
 
 **Optional Parameters:**
 - **apiPath**: API path or method name
@@ -196,7 +206,9 @@ ${errorMessages}
 - **environment**: h5 (default)
 - **business**: health (default)
 - **context**: Code context for JIRA key extraction
-- **extraInfo**: Additional information object`,
+- **extraInfo**: Additional information object
+
+**🔍 组件事件提醒**: 注意组件emit事件，必须在父组件中添加事件跟踪，不能修改子组件代码。`,
           },
         ],
         isError: true,

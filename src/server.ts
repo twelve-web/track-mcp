@@ -5,18 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
-  ListPromptsRequestSchema,
-  GetPromptRequestSchema,
-  Tool,
 } from "@modelcontextprotocol/sdk/types.js";
-
-// Import prompt resources
-import {
-  TRACKING_PROMPT,
-  UPDATED_TRACK_METHOD,
-  EVENT_TRACKING_STANDARD_SUMMARY,
-  CHECK_MISSING_FILES_PROMPT,
-} from "./resources/prompts.js";
 
 // Import tool implementations
 import { handleApiDataTool } from "./tools/api-data.js";
@@ -42,7 +31,6 @@ class TrackingMCPServer {
     );
 
     this.setupToolHandlers();
-    this.setupPromptHandlers();
     this.setupErrorHandling();
   }
 
@@ -81,7 +69,7 @@ class TrackingMCPServer {
                 description: {
                   type: "string",
                   description:
-                    "Description parameter (context-dependent, no fixed specification): describe the API action, e.g., phone, gominepage, userinfo",
+                    "Description parameter (MUST be English): describe the API action, e.g., phone, gominepage, userinfo",
                 },
                 apiPath: {
                   type: "string",
@@ -159,7 +147,7 @@ class TrackingMCPServer {
                     "close",
                   ],
                   description:
-                    "Description parameter (fixed specification): laststep/nextstep/continue/submit/receive/confirm/close",
+                    "Description parameter (MUST be English, fixed specification): laststep/nextstep/continue/submit/receive/confirm/close",
                 },
                 pageRoute: {
                   type: "string",
@@ -215,7 +203,7 @@ class TrackingMCPServer {
                 description: {
                   type: "string",
                   description:
-                    "Description parameter (context-dependent, no fixed specification): describe the popup purpose",
+                    "Description parameter (MUST be English): describe the popup purpose",
                 },
                 pageRoute: {
                   type: "string",
@@ -278,7 +266,7 @@ class TrackingMCPServer {
                   type: "string",
                   pattern: "^(input|select|search)[a-z0-9]*$",
                   description:
-                    "Description parameter (base type + context): input*/select*/search* followed by lowercase context description",
+                    "Description parameter (MUST be English, pattern: input*/select*/search* + context): input*/select*/search* followed by lowercase context description",
                 },
                 pageRoute: {
                   type: "string",
@@ -353,97 +341,6 @@ class TrackingMCPServer {
           ],
           isError: true,
         };
-      }
-    });
-  }
-
-  private setupPromptHandlers(): void {
-    // Handle prompt requests
-    this.server.setRequestHandler(ListPromptsRequestSchema, async () => {
-      return {
-        prompts: [
-          {
-            name: "tracking_prompt",
-            description:
-              "Main tracking prompt with EVENT TRACKING STANDARD document instructions",
-          },
-          {
-            name: "updated_track_method",
-            description:
-              "Updated track method instructions with window.sa.track format",
-          },
-          {
-            name: "event_tracking_standard",
-            description:
-              "Event Tracking Standard summary with parameter structures",
-          },
-          {
-            name: "check_missing_files",
-            description:
-              "Prompt to check for missing tracking files after completion",
-          },
-        ],
-      };
-    });
-
-    this.server.setRequestHandler(GetPromptRequestSchema, async (request) => {
-      const { name } = request.params;
-
-      switch (name) {
-        case "tracking_prompt":
-          return {
-            description: "Main tracking prompt for event tracking",
-            messages: [
-              {
-                role: "user",
-                content: {
-                  type: "text",
-                  text: TRACKING_PROMPT,
-                },
-              },
-            ],
-          };
-        case "updated_track_method":
-          return {
-            description: "Updated track method with window.sa.track format",
-            messages: [
-              {
-                role: "user",
-                content: {
-                  type: "text",
-                  text: UPDATED_TRACK_METHOD,
-                },
-              },
-            ],
-          };
-        case "event_tracking_standard":
-          return {
-            description: "Event Tracking Standard summary",
-            messages: [
-              {
-                role: "user",
-                content: {
-                  type: "text",
-                  text: EVENT_TRACKING_STANDARD_SUMMARY,
-                },
-              },
-            ],
-          };
-        case "check_missing_files":
-          return {
-            description: "Check for missing tracking files",
-            messages: [
-              {
-                role: "user",
-                content: {
-                  type: "text",
-                  text: CHECK_MISSING_FILES_PROMPT,
-                },
-              },
-            ],
-          };
-        default:
-          throw new Error(`Unknown prompt: ${name}`);
       }
     });
   }
