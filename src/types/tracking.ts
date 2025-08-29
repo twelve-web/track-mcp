@@ -101,7 +101,20 @@ export const WebClickParamsSchema = BaseParamsSchema.extend({
   scene: WebClickSceneEnum,
   description: WebClickDescriptionEnum,
   pageRoute: z.string().optional(),
-});
+  popupFileName: z.string().optional(),
+}).refine(
+  (data) => {
+    // 如果subject为pop，则popupFileName必须提供
+    if (data.subject === "pop" && !data.popupFileName) {
+      return false;
+    }
+    return true;
+  },
+  {
+    message: "popupFileName is required when subject is 'pop'",
+    path: ["popupFileName"],
+  }
+);
 
 // Popup事件参数Schema
 export const PopupParamsSchema = BaseParamsSchema.extend({
@@ -116,7 +129,20 @@ export const FocusRelatedParamsSchema = BaseParamsSchema.extend({
   focus: FocusEnum,
   description: z.string().regex(/^(input|select|search)[a-z0-9]*$/),
   pageRoute: z.string().optional(),
-});
+  popupFileName: z.string().optional(),
+}).refine(
+  (data) => {
+    // 如果subject为pop，则popupFileName必须提供
+    if (data.subject === "pop" && !data.popupFileName) {
+      return false;
+    }
+    return true;
+  },
+  {
+    message: "popupFileName is required when subject is 'pop'",
+    path: ["popupFileName"],
+  }
+);
 
 // ====== 类型定义 ======
 

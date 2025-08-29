@@ -273,6 +273,11 @@ class TrackingMCPServer {
                   description:
                     "Optional: Page route (Uniapp format, pages/ prefix removed)",
                 },
+                popupFileName: {
+                  type: "string",
+                  description:
+                    "REQUIRED when subject is 'pop': Provide the corresponding Popup event fileName as fileValue (e.g., h5_health_collection_userinfo)",
+                },
                 environment: {
                   type: "string",
                   enum: ["h5", "wxmp", "alipaymp", "ksmp", "app"],

@@ -25,9 +25,8 @@ function buildFileName(params: FocusRelatedParams): string {
 function buildFileValue(params: FocusRelatedParams): string {
   // 根据subject决定fileValue
   if (params.subject === "pop") {
-    // 如果是弹窗，fileValue和fileName相同
-    const { environment, business, subject, focus, description } = params;
-    return `${environment}_${business}_${subject}_${focus}_${description}`;
+    // 如果是弹窗，使用用户提供的popupFileName（已通过验证保证存在）
+    return params.popupFileName!;
   } else {
     // 如果是页面，直接使用window.sa.fv()
     return "window.sa.fv()";
@@ -215,7 +214,7 @@ ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
           }事件回调中
 5. **fileValue规则**: ${
             validatedParams.subject === "pop"
-              ? "pop类型fileValue和fileName相同"
+              ? `使用提供的popupFileName: ${validatedParams.popupFileName}`
               : "page类型使用window.sa.fv()"
           }
 
@@ -252,6 +251,7 @@ ${errorMessages}
 
 **Optional Parameters:**
 - **pageRoute**: Page route (Uniapp format, pages/ prefix removed)
+- **popupFileName**: REQUIRED when subject is 'pop' - provide the corresponding Popup event fileName (e.g., h5_health_collection_inputphone)
 - **jiraKey**: JIRA key in format XXXX-1234
 - **environment**: h5 (default)
 - **business**: health (default)
