@@ -130,12 +130,17 @@ export async function handleApiDataTool(args: unknown): Promise<any> {
           type: "text",
           text: `✅ **API Data Event Tracking Generated**
 
+🚨 **重要提示：代码已准备插入用户文件**
+以下生成的埋点代码需要直接插入到您的源代码文件中，请将其添加到相应的API调用位置。
+
+🚫 **提醒：本工具只生成 api_data 事件，绝不生成 $pageview 或其他事件类型！**
+
 **Event Type**: api_data
 **State**: ${validatedParams.state}
 **Action**: ${validatedParams.action}
 **Description**: ${validatedParams.description}
 
-**Generated Code:**
+**Generated Code (请直接插入到您的代码文件中):**
 \`\`\`javascript
 ${code}
 \`\`\`
@@ -146,12 +151,18 @@ ${code}
 - **Chinese Description**: ${event.chineseDesc}
 ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
 
-**Usage Instructions:**
-1. Add this code ${
-            validatedParams.state === "pre" ? "before" : "after"
-          } your API call
-2. Ensure the timing matches the state parameter (${validatedParams.state})
-3. The event will be automatically reported when executed`,
+**插入位置说明:**
+1. **${
+            validatedParams.state === "pre" ? "API调用前" : "API调用后"
+          }**: 将此代码${
+            validatedParams.state === "pre"
+              ? "插入到API调用之前"
+              : "插入到API调用之后"
+          }
+2. **确保时机正确**: 代码执行时机必须与state参数(${validatedParams.state})一致
+3. **自动上报**: 代码执行时会自动向服务器发送埋点数据
+
+**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！`,
         },
       ],
     };
@@ -166,6 +177,8 @@ ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
           {
             type: "text",
             text: `❌ **Parameter Validation Error**
+
+🚫 **重要提醒：本工具只生成 api_data 事件，绝不生成 $pageview 或其他事件类型！**
 
 The following parameter errors were found:
 \`\`\`

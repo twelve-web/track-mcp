@@ -167,18 +167,23 @@ export async function handleFocusRelatedTool(args: unknown): Promise<any> {
           type: "text",
           text: `✅ **Focus Related Event Tracking Generated**
 
+🚨 **重要提示：代码已准备插入用户文件**
+以下生成的埋点代码需要直接插入到您的源代码文件中，请将其添加到相应的焦点事件处理函数中。
+
+🚫 **提醒：本工具只生成 focus_related 事件，绝不生成 $pageview 或其他事件类型！**
+
 **Event Type**: focus_related
 **Subject**: ${validatedParams.subject} (${
-            validatedParams.subject === "page" ? "not on overlay" : "on overlay"
+            validatedParams.subject === "page" ? "页面元素" : "弹窗覆盖层"
           })
-**Focus**: ${validatedParams.focus} (element ${
-            validatedParams.focus === "focus" ? "gets" : "loses"
-          } focus)
+**Focus**: ${validatedParams.focus} (元素${
+            validatedParams.focus === "focus" ? "获得" : "失去"
+          }焦点)
 **Description**: ${validatedParams.description}
   - **Base Type**: ${baseType} (${explanation})
   - **Context**: ${context || "none"}
 
-**Generated Code:**
+**Generated Code (请直接插入到您的代码文件中):**
 \`\`\`javascript
 ${code}
 \`\`\`
@@ -189,12 +194,17 @@ ${code}
 - **Chinese Description**: ${event.chineseDesc}
 ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
 
-**Usage Instructions:**
-1. Add this code in the ${validatedParams.focus}() event handler
-2. Execute when the element ${
-            validatedParams.focus === "focus" ? "gains" : "loses"
-          } focus
-3. Ensure the description follows the pattern: ${baseType} + context (e.g., inputname, selectcity, searchproduct)`,
+**插入位置说明:**
+1. **焦点事件处理函数**: 将此代码插入到${validatedParams.focus}()事件处理函数中
+2. **触发时机**: 当元素${
+            validatedParams.focus === "focus" ? "获得" : "失去"
+          }焦点时执行
+3. **描述模式**: 确保description遵循模式: ${baseType} + context (例如: inputname, selectcity, searchproduct)
+4. **建议位置**: 在input、select或其他可聚焦元素的${
+            validatedParams.focus
+          }事件回调中
+
+**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！`,
         },
       ],
     };
@@ -209,6 +219,8 @@ ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
           {
             type: "text",
             text: `❌ **Parameter Validation Error**
+
+🚫 **重要提醒：本工具只生成 focus_related 事件，绝不生成 $pageview 或其他事件类型！**
 
 The following parameter errors were found:
 \`\`\`

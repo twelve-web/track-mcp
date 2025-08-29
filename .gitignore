@@ -8,6 +8,7 @@ dist/
 pids
 *.pid
 *.seed
+.specstory/
 *.pid.lock
 
 # Coverage directory used by tools like istanbul

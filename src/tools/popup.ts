@@ -138,13 +138,18 @@ export async function handlePopupTool(args: unknown): Promise<any> {
           type: "text",
           text: `✅ **Popup Event Tracking Generated**
 
+🚨 **重要提示：代码已准备插入用户文件**
+以下生成的埋点代码需要直接插入到您的源代码文件中，请将其添加到弹窗显示的相应位置。
+
+🚫 **提醒：本工具只生成 Popup 事件，绝不生成 $pageview 或其他事件类型！**
+
 **Event Type**: Popup
 **Scene**: ${validatedParams.scene} (${getSceneDescription(
             validatedParams.scene
           )})
 **Description**: ${validatedParams.description}
 
-**Generated Code:**
+**Generated Code (请直接插入到您的代码文件中):**
 \`\`\`javascript
 ${code}
 \`\`\`
@@ -155,10 +160,13 @@ ${code}
 - **Chinese Description**: ${event.chineseDesc}
 ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
 
-**Usage Instructions:**
-1. Add this code when the popup/modal/dialog is displayed
-2. Execute when the overlay becomes visible on screen
-3. Ensure the scene parameter matches the popup's purpose and behavior`,
+**插入位置说明:**
+1. **弹窗显示时**: 将此代码插入到弹窗/模态框/对话框显示的时候
+2. **触发时机**: 当覆盖层在屏幕上变为可见时执行
+3. **场景匹配**: 确保scene参数与弹窗的用途和行为相匹配
+4. **建议位置**: 在弹窗组件的mounted、show或visible状态变化时插入
+
+**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！`,
         },
       ],
     };
@@ -173,6 +181,8 @@ ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
           {
             type: "text",
             text: `❌ **Parameter Validation Error**
+
+🚫 **重要提醒：本工具只生成 Popup 事件，绝不生成 $pageview 或其他事件类型！**
 
 The following parameter errors were found:
 \`\`\`

@@ -15,6 +15,7 @@ import {
   TRACKING_PROMPT,
   UPDATED_TRACK_METHOD,
   EVENT_TRACKING_STANDARD_SUMMARY,
+  CHECK_MISSING_FILES_PROMPT,
 } from "./resources/prompts.js";
 
 // Import tool implementations
@@ -376,6 +377,11 @@ class TrackingMCPServer {
             description:
               "Event Tracking Standard summary with parameter structures",
           },
+          {
+            name: "check_missing_files",
+            description:
+              "Prompt to check for missing tracking files after completion",
+          },
         ],
       };
     });
@@ -386,7 +392,7 @@ class TrackingMCPServer {
       switch (name) {
         case "tracking_prompt":
           return {
-            description: "Main tracking prompt from tracking-prompt.mdc",
+            description: "Main tracking prompt for event tracking",
             messages: [
               {
                 role: "user",
@@ -419,6 +425,19 @@ class TrackingMCPServer {
                 content: {
                   type: "text",
                   text: EVENT_TRACKING_STANDARD_SUMMARY,
+                },
+              },
+            ],
+          };
+        case "check_missing_files":
+          return {
+            description: "Check for missing tracking files",
+            messages: [
+              {
+                role: "user",
+                content: {
+                  type: "text",
+                  text: CHECK_MISSING_FILES_PROMPT,
                 },
               },
             ],

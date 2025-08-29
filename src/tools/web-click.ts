@@ -128,14 +128,19 @@ export async function handleWebClickTool(args: unknown): Promise<any> {
           type: "text",
           text: `✅ **WebClick Event Tracking Generated**
 
+🚨 **重要提示：代码已准备插入用户文件**
+以下生成的埋点代码需要直接插入到您的源代码文件中，请将其添加到相应的点击事件处理函数中。
+
+🚫 **提醒：本工具只生成 $WebClick 事件，绝不生成 $pageview 或其他事件类型！**
+
 **Event Type**: $WebClick
 **Subject**: ${validatedParams.subject} (${
-            validatedParams.subject === "page" ? "not on overlay" : "on overlay"
+            validatedParams.subject === "page" ? "页面元素" : "弹窗覆盖层"
           })
 **Scene**: ${validatedParams.scene}
 **Description**: ${validatedParams.description}
 
-**Generated Code:**
+**Generated Code (请直接插入到您的代码文件中):**
 \`\`\`javascript
 ${code}
 \`\`\`
@@ -146,10 +151,14 @@ ${code}
 - **Chinese Description**: ${event.chineseDesc}
 ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
 
-**Usage Instructions:**
-1. Add this code in the click event handler
-2. Execute when the ${validatedParams.description} action is triggered
-3. Ensure the subject parameter correctly reflects the location (page vs popup overlay)`,
+**插入位置说明:**
+1. **点击事件处理函数**: 将此代码插入到相应的点击事件处理函数中
+2. **触发时机**: 当执行${validatedParams.description}操作时触发
+3. **位置确认**: 确保subject参数正确反映了元素位置(${
+            validatedParams.subject === "page" ? "页面" : "弹窗覆盖层"
+          })
+
+**⚠️ 注意**: 此代码不能仅在聊天中查看，必须复制并插入到您的实际代码文件中才能生效！`,
         },
       ],
     };
@@ -164,6 +173,8 @@ ${event.jiraKey ? `- **JIRA Key**: ${event.jiraKey}` : ""}
           {
             type: "text",
             text: `❌ **Parameter Validation Error**
+
+🚫 **重要提醒：本工具只生成 $WebClick 事件，绝不生成 $pageview 或其他事件类型！**
 
 The following parameter errors were found:
 \`\`\`
