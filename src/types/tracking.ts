@@ -48,18 +48,6 @@ export const WebClickSceneEnum = z.enum([
 ]);
 export type WebClickScene = z.infer<typeof WebClickSceneEnum>;
 
-// WebClick描述参数枚举（固定规范）
-export const WebClickDescriptionEnum = z.enum([
-  "laststep",
-  "nextstep",
-  "continue",
-  "submit",
-  "receive",
-  "confirm",
-  "close",
-]);
-export type WebClickDescription = z.infer<typeof WebClickDescriptionEnum>;
-
 // Popup场景参数枚举（固定规范）
 export const PopupSceneEnum = z.enum([
   "splash",
@@ -99,7 +87,7 @@ export const ApiDataParamsSchema = BaseParamsSchema.extend({
 export const WebClickParamsSchema = BaseParamsSchema.extend({
   subject: SubjectEnum,
   scene: WebClickSceneEnum,
-  description: WebClickDescriptionEnum,
+  description: z.string(),
   pageRoute: z.string().optional(),
   popupFileName: z.string().optional(),
 }).refine(
@@ -127,7 +115,7 @@ export const PopupParamsSchema = BaseParamsSchema.extend({
 export const FocusRelatedParamsSchema = BaseParamsSchema.extend({
   subject: SubjectEnum,
   focus: FocusEnum,
-  description: z.string().regex(/^(input|select|search)[a-z0-9]*$/),
+  description: z.string().regex(/^(input|select|search)[a-z0-9-]*$/),
   pageRoute: z.string().optional(),
   popupFileName: z.string().optional(),
 }).refine(

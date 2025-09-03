@@ -14,7 +14,21 @@ function buildFileName(params: PopupParams): string {
   // 验证description必须是英文
   if (/[\u4e00-\u9fff]/.test(description)) {
     throw new Error(
-      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "sportcheckinpage", "userinfo", "paymentconfirm"`
+      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "sport-checkin-page", "user-info", "payment-confirm"`
+    );
+  }
+
+  // 验证description不能包含下划线
+  if (/_/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains underscore characters. Description MUST NOT contain underscores! Examples: "sport-checkin-page", "user-info", "payment-confirm"`
+    );
+  }
+
+  // 验证description不能包含空格，多个单词用连字符分割
+  if (/\s/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains spaces. Use hyphens to separate multiple words! Examples: "sport-checkin-page", "user-info", "payment-confirm"`
     );
   }
 
@@ -68,7 +82,8 @@ function extractJiraKey(context?: string): string | undefined {
 function getSceneDescription(scene: string): string {
   const sceneDescriptions = {
     splash: "immediately show after page mounted",
-    collection: "collect user information",
+    collection:
+      "only use when collecting user information (forms, verification, etc.)",
     remind: "needs user to double-confirm or supplement information",
     confirmationmodal:
       "interrupt user operation path and guide decision-making",
@@ -196,7 +211,8 @@ ${errorMessages}
 
 **Required Parameters:**
 - **scene**: splash | collection | remind | confirmationmodal
-- **description**: Custom description based on popup purpose (🚨 MUST be English only, NO Chinese characters allowed! Examples: "sportcheckinpage", "userinfo", "paymentconfirm")
+- **description**: 根据功能传入的英文描述 (🚨 MUST be English only, NO Chinese characters or underscores allowed!)
+- **chineseDesc**: 必须提供中文描述 (最多20字符) - 📝 请根据当前埋点的scene、description组合生成相应的中文描述
 
 **Optional Parameters:**
 - **pageRoute**: Page route (Uniapp format, pages/ prefix removed)
@@ -208,7 +224,7 @@ ${errorMessages}
 
 **Scene Descriptions:**
 - **splash**: Immediately show after page mounted
-- **collection**: Collect user information (address, name, phone, etc.)
+- **collection**: Only use when collecting user information (e.g., user-info-form, address-collection, phone-verification, profile-setup) - ⚠️ 请检查当前功能是否真的是收集信息，如果不是请勿使用collection
 - **remind**: Needs user to double-confirm or supplement information
 - **confirmationmodal**: Interrupt user operation path and guide decision-making
 

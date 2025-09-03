@@ -14,7 +14,21 @@ function buildFileName(params: ApiDataParams): string {
   // 验证description必须是英文
   if (/[\u4e00-\u9fff]/.test(description)) {
     throw new Error(
-      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "userlogin", "getuserinfo", "orderpayment"`
+      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "user-login", "get-user-info", "order-payment"`
+    );
+  }
+
+  // 验证description不能包含下划线
+  if (/_/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains underscore characters. Description MUST NOT contain underscores! Examples: "user-login", "get-user-info", "order-payment"`
+    );
+  }
+
+  // 验证description不能包含空格，多个单词用连字符分割
+  if (/\s/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains spaces. Use hyphens to separate multiple words! Examples: "user-login", "get-user-info", "order-payment"`
     );
   }
 
@@ -23,16 +37,7 @@ function buildFileName(params: ApiDataParams): string {
 
 // 辅助函数：生成fileValue
 function buildFileValue(params: ApiDataParams): string {
-  if (params.apiPath) {
-    // 如果提供了API路径，转换为下划线格式
-    return params.apiPath
-      .replace(/([A-Z])/g, "_$1") // 驼峰转下划线
-      .replace(/[\/\-\.]/g, "_") // 替换特殊字符
-      .replace(/^_+|_+$/g, "") // 移除首尾下划线
-      .toLowerCase();
-  }
-
-  // 使用window.sa.fv()获取当前路由
+  // API数据事件直接使用window.sa.fv()
   return "window.sa.fv()";
 }
 
@@ -198,7 +203,8 @@ ${errorMessages}
 **Required Parameters:**
 - **state**: pre | success | failed
 - **action**: order | login | imageupload | get | add | update | delete  
-- **description**: Custom description based on API function (🚨 MUST be English only, NO Chinese characters allowed! Examples: "userlogin", "getuserinfo", "orderpayment")
+- **description**: 根据功能传入的英文描述 (🚨 MUST be English only, NO Chinese characters or underscores allowed!)
+- **chineseDesc**: 必须提供中文描述 (最多20字符) - 📝 请根据当前埋点的state、action、description组合生成相应的中文描述
 
 **Optional Parameters:**
 - **apiPath**: API path or method name

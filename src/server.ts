@@ -69,11 +69,12 @@ class TrackingMCPServer {
                 description: {
                   type: "string",
                   description:
-                    "Description parameter (MUST be English): describe the API action, e.g., phone, gominepage, userinfo",
+                    "根据功能传入的英文描述 (MUST be English only, NO Chinese characters, underscores or spaces allowed! Use hyphens to separate multiple words)",
                 },
                 apiPath: {
                   type: "string",
-                  description: "Optional: API path or method name",
+                  description:
+                    "Optional: API path or method name (仅用于记录，不影响fileValue生成，fileValue统一使用window.sa.fv())",
                 },
                 environment: {
                   type: "string",
@@ -102,7 +103,7 @@ class TrackingMCPServer {
                   type: "string",
                   maxLength: 20,
                   description:
-                    "MANDATORY: Chinese description of the event (max 20 characters). You must analyze the API context and generate appropriate Chinese text. Examples: '用户登录请求', '获取订单数据', '支付接口调用'. DO NOT skip this parameter!",
+                    "MANDATORY: 根据当前事件功能生成中文描述 (max 20 characters). You must analyze the API context and generate appropriate Chinese text. Examples: '用户登录请求', '获取订单数据', '支付接口调用'. DO NOT skip this parameter!",
                 },
               },
               required: ["state", "action", "description", "chineseDesc"],
@@ -137,17 +138,8 @@ class TrackingMCPServer {
                 },
                 description: {
                   type: "string",
-                  enum: [
-                    "laststep",
-                    "nextstep",
-                    "continue",
-                    "submit",
-                    "receive",
-                    "confirm",
-                    "close",
-                  ],
                   description:
-                    "Description parameter (MUST be English, fixed specification): laststep/nextstep/continue/submit/receive/confirm/close",
+                    "根据功能传入的英文描述 (MUST be English only, NO Chinese characters, underscores or spaces allowed! Use hyphens to separate multiple words)",
                 },
                 pageRoute: {
                   type: "string",
@@ -181,7 +173,7 @@ class TrackingMCPServer {
                   type: "string",
                   maxLength: 20,
                   description:
-                    "MANDATORY: Chinese description of the event (max 20 characters). You must analyze the click context and generate appropriate Chinese text. Examples: '提交订单按钮', '关闭弹窗', '下一步操作'. DO NOT skip this parameter!",
+                    "MANDATORY: 根据当前事件功能生成中文描述 (max 20 characters). You must analyze the click context and generate appropriate Chinese text. Examples: '提交订单按钮', '关闭弹窗', '下一步操作'. DO NOT skip this parameter!",
                 },
               },
               required: ["subject", "scene", "description", "chineseDesc"],
@@ -198,12 +190,12 @@ class TrackingMCPServer {
                   type: "string",
                   enum: ["splash", "collection", "remind", "confirmationmodal"],
                   description:
-                    "Scene parameter (fixed specification): splash/collection/remind/confirmationmodal",
+                    "Scene parameter (fixed specification): splash/collection(only for forms & info gathering - 请检查当前功能是否真的是收集信息)/remind/confirmationmodal",
                 },
                 description: {
                   type: "string",
                   description:
-                    "Description parameter (MUST be English): describe the popup purpose",
+                    "根据功能传入的英文描述 (MUST be English only, NO Chinese characters, underscores or spaces allowed! Use hyphens to separate multiple words)",
                 },
                 pageRoute: {
                   type: "string",
@@ -237,7 +229,7 @@ class TrackingMCPServer {
                   type: "string",
                   maxLength: 20,
                   description:
-                    "MANDATORY: Chinese description of the event (max 20 characters). You must analyze the popup context and generate appropriate Chinese text. Examples: '确认支付弹窗', '用户信息收集', '操作提醒框'. DO NOT skip this parameter!",
+                    "MANDATORY: 根据当前事件功能生成中文描述 (max 20 characters). You must analyze the popup context and generate appropriate Chinese text. Examples: '确认支付弹窗', '用户信息收集', '操作提醒框'. DO NOT skip this parameter!",
                 },
               },
               required: ["scene", "description", "chineseDesc"],
@@ -264,9 +256,9 @@ class TrackingMCPServer {
                 },
                 description: {
                   type: "string",
-                  pattern: "^(input|select|search)[a-z0-9]*$",
+                  pattern: "^(input|select|search)[a-z0-9-]*$",
                   description:
-                    "Description parameter (MUST be English, pattern: input*/select*/search* + context): input*/select*/search* followed by lowercase context description",
+                    "根据功能传入的英文描述 (MUST be English, NO Chinese characters, underscores or spaces allowed! Use hyphens to separate words. Pattern: input*/select*/search* + context): input*/select*/search* followed by lowercase context description",
                 },
                 pageRoute: {
                   type: "string",
@@ -305,7 +297,7 @@ class TrackingMCPServer {
                   type: "string",
                   maxLength: 20,
                   description:
-                    "MANDATORY: Chinese description of the event (max 20 characters). You must analyze the focus context and generate appropriate Chinese text. Examples: '输入手机号', '选择城市', '搜索用户'. DO NOT skip this parameter!",
+                    "MANDATORY: 根据当前事件功能生成中文描述 (max 20 characters). You must analyze the focus context and generate appropriate Chinese text. Examples: '输入手机号', '选择城市', '搜索用户'. DO NOT skip this parameter!",
                 },
               },
               required: ["subject", "focus", "description", "chineseDesc"],

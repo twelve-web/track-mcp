@@ -14,7 +14,21 @@ function buildFileName(params: FocusRelatedParams): string {
   // 验证description必须是英文
   if (/[\u4e00-\u9fff]/.test(description)) {
     throw new Error(
-      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "inputname", "inputphone", "selectcity"`
+      `❌ INVALID DESCRIPTION: "${description}" contains Chinese characters. Description MUST be English only! Examples: "input-name", "input-phone", "select-city"`
+    );
+  }
+
+  // 验证description不能包含下划线
+  if (/_/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains underscore characters. Description MUST NOT contain underscores! Examples: "input-name", "input-phone", "select-city"`
+    );
+  }
+
+  // 验证description不能包含空格，多个单词用连字符分割
+  if (/\s/.test(description)) {
+    throw new Error(
+      `❌ INVALID DESCRIPTION: "${description}" contains spaces. Use hyphens to separate multiple words! Examples: "input-name", "input-phone", "select-city"`
     );
   }
 
@@ -246,8 +260,8 @@ ${errorMessages}
 **Required Parameters:**
 - **subject**: page | pop
 - **focus**: focus | blur
-- **description**: Must follow pattern: (input|select|search) + context (🚨 MUST be English only, NO Chinese characters allowed!)
-  - Examples: inputname, inputphone, selectsex, selectcity, searchuser, searchproduct
+- **description**: 根据功能传入的英文描述 (🚨 MUST be English only, NO Chinese characters or underscores allowed!)
+- **chineseDesc**: 必须提供中文描述 (最多20字符) - 📝 请根据当前埋点的subject、focus、description组合生成相应的中文描述
 
 **Optional Parameters:**
 - **pageRoute**: Page route (Uniapp format, pages/ prefix removed)
