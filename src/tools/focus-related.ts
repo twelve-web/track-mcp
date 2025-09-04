@@ -265,10 +265,10 @@ ${errorMessages}
 
 **Optional Parameters:**
 - **pageRoute**: Page route (Uniapp format, pages/ prefix removed)
-- **popupFileName**: REQUIRED when subject is 'pop' - provide the corresponding Popup event fileName (e.g., h5_health_collection_inputphone)
+- **popupFileName**: REQUIRED when subject is 'pop' - provide the corresponding Popup event fileName (e.g., h5_jk_collection_inputphone)
 - **jiraKey**: JIRA key in format XXXX-1234
 - **environment**: h5 (default)
-- **business**: health (default)
+- **business**: jk (default)
 - **context**: Code context for JIRA key extraction
 - **extraInfo**: Additional information object
 

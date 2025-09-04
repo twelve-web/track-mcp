@@ -218,7 +218,7 @@ ${errorMessages}
 - **pageRoute**: Page route (Uniapp format, pages/ prefix removed)
 - **jiraKey**: JIRA key in format XXXX-1234
 - **environment**: h5 (default)
-- **business**: health (default)
+- **business**: jk (default)
 - **context**: Code context for JIRA key extraction
 - **extraInfo**: Additional information object
 

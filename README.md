@@ -26,7 +26,47 @@
   "mcpServers": {
     "mcp-ai-track": {
       "command": "node",
-      "args": ["/path/to/mcp-ai-track/dist/server.js"]
+      "args": ["/path/to/mcp-ai-track/dist/server.js"],
+      "env": {
+        "ENVIRONMENT": "h5",
+        "BUSINESS": "jk"
+      }
+    }
+  }
+}
+```
+
+### 不同环境配置示例
+
+**微信小程序**:
+
+```json
+{
+  "mcpServers": {
+    "mcp-ai-track": {
+      "command": "node",
+      "args": ["/path/to/mcp-ai-track/dist/server.js"],
+      "env": {
+        "ENVIRONMENT": "wxmp",
+        "BUSINESS": "jk"
+      }
+    }
+  }
+}
+```
+
+**支付宝小程序**:
+
+```json
+{
+  "mcpServers": {
+    "mcp-ai-track": {
+      "command": "node",
+      "args": ["/path/to/mcp-ai-track/dist/server.js"],
+      "env": {
+        "ENVIRONMENT": "alipaymp",
+        "BUSINESS": "bx"
+      }
     }
   }
 }
@@ -63,7 +103,7 @@
 ### 固定参数值
 
 **环境 (environment)**: h5 | wxmp | alipaymp | ksmp | app
-**业务 (business)**: health | insurance | raisefund
+**业务 (business)**: jk | bx | wa | qsgy | jkyx | mg |
 
 ### API 埋点参数
 
@@ -92,7 +132,7 @@
 
 ### 自动配置
 
-- **环境、业务默认值**:环境：environment=h5,业务： business=health （可手动指定 AI 更换）
+- **环境、业务默认值**:环境：environment=h5,业务： business=jk （可手动指定 AI 更换）
 - **JIRA 集成**: 自动从 git 分支提取 JIRA Key (格式: XXXX-1234) (分支名必须包含 XXXX-1234，也可手动指定 AI 更换)
 
 ### 可选参数

@@ -84,9 +84,9 @@ class TrackingMCPServer {
                 },
                 business: {
                   type: "string",
-                  enum: ["health", "insurance", "raisefund"],
-                  default: "health",
-                  description: "Business parameter (fixed: health)",
+                  enum: ["jk", "bx", "wa", "qsgy", "jkyx", "mg"],
+                  default: "jk",
+                  description: "Business parameter (fixed: jk)",
                 },
                 jiraKey: {
                   type: "string",
@@ -154,9 +154,9 @@ class TrackingMCPServer {
                 },
                 business: {
                   type: "string",
-                  enum: ["health", "insurance", "raisefund"],
-                  default: "health",
-                  description: "Business parameter (fixed: health)",
+                  enum: ["jk", "bx", "wa", "qsgy", "jkyx", "mg"],
+                  default: "jk",
+                  description: "Business parameter (fixed: jk)",
                 },
                 jiraKey: {
                   type: "string",
@@ -210,9 +210,9 @@ class TrackingMCPServer {
                 },
                 business: {
                   type: "string",
-                  enum: ["health", "insurance", "raisefund"],
-                  default: "health",
-                  description: "Business parameter (fixed: health)",
+                  enum: ["jk", "bx", "wa", "qsgy", "jkyx", "mg"],
+                  default: "jk",
+                  description: "Business parameter (fixed: jk)",
                 },
                 jiraKey: {
                   type: "string",
@@ -268,7 +268,7 @@ class TrackingMCPServer {
                 popupFileName: {
                   type: "string",
                   description:
-                    "REQUIRED when subject is 'pop': Provide the corresponding Popup event fileName as fileValue (e.g., h5_health_collection_userinfo)",
+                    "REQUIRED when subject is 'pop': Provide the corresponding Popup event fileName as fileValue (e.g., h5_jk_collection_userinfo)",
                 },
                 environment: {
                   type: "string",
@@ -278,9 +278,9 @@ class TrackingMCPServer {
                 },
                 business: {
                   type: "string",
-                  enum: ["health", "insurance", "raisefund"],
-                  default: "health",
-                  description: "Business parameter (fixed: health)",
+                  enum: ["jk", "bx", "wa", "qsgy", "jkyx", "mg"],
+                  default: "jk",
+                  description: "Business parameter (fixed: jk)",
                 },
                 jiraKey: {
                   type: "string",

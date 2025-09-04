@@ -210,7 +210,7 @@ ${errorMessages}
 - **apiPath**: API path or method name
 - **jiraKey**: JIRA key in format XXXX-1234
 - **environment**: h5 (default)
-- **business**: health (default)
+- **business**: jk (default)
 - **context**: Code context for JIRA key extraction
 - **extraInfo**: Additional information object
 

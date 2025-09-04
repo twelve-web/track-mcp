@@ -13,7 +13,7 @@ export const EnvironmentEnum = z.enum([
 export type Environment = z.infer<typeof EnvironmentEnum>;
 
 // 业务参数枚举（固定规范）
-export const BusinessEnum = z.enum(["health", "insurance", "raisefund"]);
+export const BusinessEnum = z.enum(["jk", "bx", "wa", "qsgy", "jkyx", "mg"]);
 export type Business = z.infer<typeof BusinessEnum>;
 
 // 状态参数枚举（固定规范，仅用于api_data）
@@ -66,7 +66,7 @@ export type Focus = z.infer<typeof FocusEnum>;
 // 基础参数Schema
 export const BaseParamsSchema = z.object({
   environment: EnvironmentEnum.optional().default("h5"),
-  business: BusinessEnum.optional().default("health"),
+  business: BusinessEnum.optional().default("jk"),
   jiraKey: z
     .string()
     .regex(/^[A-Z]{4}-\d{4}$/)
