@@ -65,8 +65,12 @@ export type Focus = z.infer<typeof FocusEnum>;
 
 // 基础参数Schema
 export const BaseParamsSchema = z.object({
-  environment: EnvironmentEnum.optional().default("h5"),
-  business: BusinessEnum.optional().default("jk"),
+  environment: EnvironmentEnum.optional().default(
+    (process.env.ENVIRONMENT as any) || "h5"
+  ),
+  business: BusinessEnum.optional().default(
+    (process.env.BUSINESS as any) || "jk"
+  ),
   jiraKey: z
     .string()
     .regex(/^[A-Z]{4}-\d{4}$/)

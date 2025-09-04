@@ -13,7 +13,11 @@
   "mcpServers": {
     "mcp-ai-track": {
       "command": "npx",
-      "args": ["-y", "mcp-ai-track"]
+      "args": ["-y", "mcp-ai-track"],
+      "env": {
+        "ENVIRONMENT": "h5",
+        "BUSINESS": "jk"
+      }
     }
   }
 }
@@ -37,6 +41,8 @@
 ```
 
 ### 不同环境配置示例
+
+通过环境变量设置默认的 environment 和 business 参数：
 
 **微信小程序**:
 
@@ -66,6 +72,23 @@
       "env": {
         "ENVIRONMENT": "alipaymp",
         "BUSINESS": "bx"
+      }
+    }
+  }
+}
+```
+
+**原生应用**:
+
+```json
+{
+  "mcpServers": {
+    "mcp-ai-track": {
+      "command": "node",
+      "args": ["/path/to/mcp-ai-track/dist/server.js"],
+      "env": {
+        "ENVIRONMENT": "app",
+        "BUSINESS": "jkyx"
       }
     }
   }
