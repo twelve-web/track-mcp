@@ -9,6 +9,7 @@ import {
   JiraUtils,
   FileNameBuilder,
   FileValueBuilder,
+  InitPrefixExtractor,
 } from "../utils/shared.js";
 import { TrackingCodeGenerator } from "../utils/code-generator.js";
 import { ApiDataResponseFormatter } from "../utils/response-formatter.js";
@@ -16,6 +17,7 @@ import { ErrorHandler } from "../utils/error-handler.js";
 
 // 辅助函数：构建fileName
 function buildFileName(params: ApiDataParams): string {
+  // 注意：business参数应该取用户代码中init函数的prefix值
   const { environment, business, state, action, description } = params;
 
   // 验证description
@@ -23,7 +25,7 @@ function buildFileName(params: ApiDataParams): string {
 
   return FileNameBuilder.build(
     environment,
-    business,
+    business || "unknown",
     state,
     action,
     description
@@ -54,8 +56,19 @@ function generateTrackingCode(params: ApiDataParams): string {
 // 主要处理函数
 export const handleApiDataTool = ErrorHandler.wrapToolHandler(
   async (args: unknown): Promise<any> => {
+    let params = args as any;
+
+    // 如果没有提供business参数，尝试自动扫描文件提取
+    if (!params.business) {
+      const autoExtractedPrefix = InitPrefixExtractor.autoExtractPrefix();
+      if (autoExtractedPrefix) {
+        params = { ...params, business: autoExtractedPrefix };
+        console.log(`Auto-extracted business prefix: ${autoExtractedPrefix}`);
+      }
+    }
+
     // 验证参数
-    const validatedParams = ApiDataParamsSchema.parse(args);
+    const validatedParams = ApiDataParamsSchema.parse(params);
 
     // 生成追踪代码
     const code = generateTrackingCode(validatedParams);

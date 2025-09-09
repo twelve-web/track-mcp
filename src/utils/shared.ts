@@ -1,4 +1,6 @@
 import { execSync } from "child_process";
+import { readFileSync, readdirSync, statSync } from "fs";
+import { join, extname } from "path";
 
 /**
  * 描述验证工具函数
@@ -100,6 +102,108 @@ export class JiraUtils {
     }
 
     return undefined;
+  }
+}
+
+/**
+ * 文件扫描和init函数prefix提取工具
+ */
+export class InitPrefixExtractor {
+  /**
+   * 从文件内容中提取init函数的prefix值
+   */
+  static extractPrefixFromContent(content: string): string | undefined {
+    // 匹配 init({ ... prefix: 'value' ... }) 模式
+    const initRegex =
+      /init\s*\(\s*\{[^}]*prefix\s*:\s*['"`]([^'"`]+)['"`][^}]*\}\s*\)/;
+    const match = content.match(initRegex);
+
+    if (match && match[1]) {
+      return match[1];
+    }
+
+    // 也尝试匹配多行的情况
+    const multilineRegex =
+      /init\s*\(\s*\{[\s\S]*?prefix\s*:\s*['"`]([^'"`]+)['"`][\s\S]*?\}\s*\)/;
+    const multilineMatch = content.match(multilineRegex);
+
+    return multilineMatch && multilineMatch[1] ? multilineMatch[1] : undefined;
+  }
+
+  /**
+   * 扫描指定文件提取prefix
+   */
+  static scanFile(filePath: string): string | undefined {
+    try {
+      const content = readFileSync(filePath, "utf-8");
+      return this.extractPrefixFromContent(content);
+    } catch (error) {
+      console.warn(`Failed to scan file ${filePath}:`, error);
+      return undefined;
+    }
+  }
+
+  /**
+   * 递归扫描目录中的JS/TS文件查找init函数
+   */
+  static scanDirectory(
+    dirPath: string,
+    maxDepth: number = 3
+  ): string | undefined {
+    if (maxDepth <= 0) return undefined;
+
+    try {
+      const items = readdirSync(dirPath);
+
+      for (const item of items) {
+        const fullPath = join(dirPath, item);
+        const stat = statSync(fullPath);
+
+        if (stat.isFile()) {
+          const ext = extname(item).toLowerCase();
+          if ([".js", ".ts", ".vue", ".jsx", ".tsx"].includes(ext)) {
+            const prefix = this.scanFile(fullPath);
+            if (prefix) {
+              return prefix;
+            }
+          }
+        } else if (
+          stat.isDirectory() &&
+          !item.startsWith(".") &&
+          item !== "node_modules"
+        ) {
+          const prefix = this.scanDirectory(fullPath, maxDepth - 1);
+          if (prefix) {
+            return prefix;
+          }
+        }
+      }
+    } catch (error) {
+      console.warn(`Failed to scan directory ${dirPath}:`, error);
+    }
+
+    return undefined;
+  }
+
+  /**
+   * 自动扫描当前工作目录查找init函数的prefix
+   */
+  static autoExtractPrefix(): string | undefined {
+    const cwd = process.cwd();
+
+    // 首先尝试扫描src目录
+    const srcPath = join(cwd, "src");
+    try {
+      const srcPrefix = this.scanDirectory(srcPath);
+      if (srcPrefix) {
+        return srcPrefix;
+      }
+    } catch (error) {
+      // src目录不存在，继续其他搜索
+    }
+
+    // 然后扫描根目录（限制深度避免性能问题）
+    return this.scanDirectory(cwd, 2);
   }
 }
 

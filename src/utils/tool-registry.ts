@@ -67,9 +67,13 @@ export const toolConfigs = [
         },
         business: {
           type: "string",
-          enum: ["jk", "bx", "wa", "qsgy", "jkyx", "mg"],
-          default: "jk",
-          description: "Business parameter (fixed: jk)",
+          description: `Business parameter - 如果不提供，将自动扫描项目文件从init函数中提取prefix值。手动提供示例:
+             import { init } from 'sensors-data-utils';
+               init({
+                 appName: 'H5_QSDKYF', 
+                 prefix: 'health',  
+               })
+             应该取prefix值health`,
         },
         jiraKey: {
           type: "string",
@@ -89,7 +93,7 @@ export const toolConfigs = [
             "MANDATORY: 根据当前事件功能生成中文描述 (max 20 characters). You must analyze the API context and generate appropriate Chinese text. Examples: '用户登录请求', '获取订单数据', '支付接口调用'. DO NOT skip this parameter!",
         },
       },
-      required: ["state", "action", "description", "chineseDesc"],
+      required: ["state", "action", "description", "chineseDesc", "business"],
     },
   },
   {
@@ -136,9 +140,13 @@ export const toolConfigs = [
         },
         business: {
           type: "string",
-          enum: ["jk", "bx", "wa", "qsgy", "jkyx", "mg"],
-          default: "jk",
-          description: "Business parameter (fixed: jk)",
+          description: `Business parameter - 如果不提供，将自动扫描项目文件从init函数中提取prefix值。手动提供示例:
+             import { init } from 'sensors-data-utils';
+               init({
+                 appName: 'H5_QSDKYF', 
+                 prefix: 'health',  
+               })
+             应该取prefix值health`,
         },
         jiraKey: {
           type: "string",
@@ -158,7 +166,7 @@ export const toolConfigs = [
             "MANDATORY: 根据当前事件功能生成中文描述 (max 20 characters). You must analyze the click context and generate appropriate Chinese text. Examples: '提交订单按钮', '关闭弹窗', '下一步操作'. DO NOT skip this parameter!",
         },
       },
-      required: ["subject", "scene", "description", "chineseDesc"],
+      required: ["subject", "scene", "description", "chineseDesc", "business"],
     },
   },
   {
@@ -192,9 +200,13 @@ export const toolConfigs = [
         },
         business: {
           type: "string",
-          enum: ["jk", "bx", "wa", "qsgy", "jkyx", "mg"],
-          default: "jk",
-          description: "Business parameter (fixed: jk)",
+          description: `Business parameter - 如果不提供，将自动扫描项目文件从init函数中提取prefix值。手动提供示例:
+             import { init } from 'sensors-data-utils';
+               init({
+                 appName: 'H5_QSDKYF', 
+                 prefix: 'health',  
+               })
+             应该取prefix值health`,
         },
         jiraKey: {
           type: "string",
@@ -214,7 +226,7 @@ export const toolConfigs = [
             "MANDATORY: 根据当前事件功能生成中文描述 (max 20 characters). You must analyze the popup context and generate appropriate Chinese text. Examples: '确认支付弹窗', '用户信息收集', '操作提醒框'. DO NOT skip this parameter!",
         },
       },
-      required: ["scene", "description", "chineseDesc"],
+      required: ["scene", "description", "chineseDesc", "business"],
     },
   },
   {
@@ -258,9 +270,13 @@ export const toolConfigs = [
         },
         business: {
           type: "string",
-          enum: ["jk", "bx", "wa", "qsgy", "jkyx", "mg"],
-          default: "jk",
-          description: "Business parameter (fixed: jk)",
+          description: `Business parameter - 如果不提供，将自动扫描项目文件从init函数中提取prefix值。手动提供示例:
+             import { init } from 'sensors-data-utils';
+               init({
+                 appName: 'H5_QSDKYF', 
+                 prefix: 'health',  
+               })
+             应该取prefix值health`,
         },
         jiraKey: {
           type: "string",
@@ -280,7 +296,7 @@ export const toolConfigs = [
             "MANDATORY: 根据当前事件功能生成中文描述 (max 20 characters). You must analyze the focus context and generate appropriate Chinese text. Examples: '输入手机号', '选择城市', '搜索用户'. DO NOT skip this parameter!",
         },
       },
-      required: ["subject", "focus", "description", "chineseDesc"],
+      required: ["subject", "focus", "description", "chineseDesc", "business"],
     },
   },
 ];

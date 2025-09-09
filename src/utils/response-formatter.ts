@@ -76,7 +76,7 @@ ${instructions.map((instruction) => instruction).join("\n")}
 
 **🔍 组件事件提醒**: 注意组件emit事件，必须在父组件中添加事件跟踪，不能修改子组件代码。
 
-**🗑️ Vue组件清理提醒**: 如果在Vue组件的mounted、onMounted生命周期中之前已存在$pageview埋点代码，请将其删除，避免重复或冲突的埋点上报。${
+**🗑️ Vue组件清理提醒**: 如果在Vue组件的created、mounted、onMounted生命周期中之前已存在$pageview埋点代码，请将其删除，避免重复或冲突的埋点上报。${
             reminderText ? `\n\n${reminderText}` : ""
           }`,
         },
@@ -205,7 +205,11 @@ export class PopupResponseFormatter extends ResponseFormatter {
       "2. **触发时机**: 当覆盖层在屏幕上变为可见时执行",
       "3. **场景匹配**: 确保scene参数与弹窗的用途和行为相匹配",
       "4. **建议位置**: 在弹窗组件的mounted、show或visible状态变化时插入",
+      "5. **删除$pageview**: 如果发现$pageview事件，请将其删除避免冲突",
     ];
+
+    const reminderText =
+      "📝 **$pageview清理说明**: 如果代码中存在类似 `this.$sensors.track('$pageview', {...})` 的代码，请将其删除。";
 
     return this.formatSuccess({
       eventType: "Popup",
@@ -214,6 +218,7 @@ export class PopupResponseFormatter extends ResponseFormatter {
       event,
       additionalInfo,
       insertionInstructions,
+      reminderText,
     });
   }
 }

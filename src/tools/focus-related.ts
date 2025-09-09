@@ -9,6 +9,7 @@ import {
   JiraUtils,
   FileNameBuilder,
   FileValueBuilder,
+  InitPrefixExtractor,
 } from "../utils/shared.js";
 import { TrackingCodeGenerator } from "../utils/code-generator.js";
 import { FocusRelatedResponseFormatter } from "../utils/response-formatter.js";
@@ -49,6 +50,7 @@ function getDescriptionTypeInfo(description: string): {
 
 // 辅助函数：构建fileName
 function buildFileName(params: FocusRelatedParams): string {
+  // 注意：business参数应该取用户代码中init函数的prefix值
   const { environment, business, subject, focus, description } = params;
 
   // 验证description
@@ -56,7 +58,7 @@ function buildFileName(params: FocusRelatedParams): string {
 
   return FileNameBuilder.build(
     environment,
-    business,
+    business || "unknown",
     subject,
     focus,
     description
@@ -90,8 +92,19 @@ function generateTrackingCode(params: FocusRelatedParams): string {
 // 主要处理函数
 export const handleFocusRelatedTool = ErrorHandler.wrapToolHandler(
   async (args: unknown): Promise<any> => {
+    let params = args as any;
+
+    // 如果没有提供business参数，尝试自动扫描文件提取
+    if (!params.business) {
+      const autoExtractedPrefix = InitPrefixExtractor.autoExtractPrefix();
+      if (autoExtractedPrefix) {
+        params = { ...params, business: autoExtractedPrefix };
+        console.log(`Auto-extracted business prefix: ${autoExtractedPrefix}`);
+      }
+    }
+
     // 验证参数
-    const validatedParams = FocusRelatedParamsSchema.parse(args);
+    const validatedParams = FocusRelatedParamsSchema.parse(params);
 
     // 生成追踪代码
     const code = generateTrackingCode(validatedParams);
